@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classplus Landing Pages — Anubhav Tripathi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1847C2;
+  --blue2: #2D5BE3;
+  --blue-soft: #EEF3FF;
+  --ink: #0A0F1E;
+  --ink2: #1C2540;
+  --muted: #6B7696;
+  --border: #E4E8F4;
+  --white: #FFFFFF;
+  --bg: #F7F8FC;
+  --accent: #FF6B2B;
+  --accent-soft: #FFF2EC;
+  --green: #0D9B6C;
+  --gold: #C47F17;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════
+   NAV
+══════════════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 300;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), var(--blue2));
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 800; font-size: 15px;
+  font-family: 'Fraunces', serif;
+  box-shadow: 0 4px 12px rgba(24,71,194,.3);
+}
+.nav-logo-text {
+  font-family: 'Fraunces', serif;
+  font-size: 19px; font-weight: 700; color: var(--ink);
+  letter-spacing: -.3px;
+}
+.nav-logo-text span { color: var(--blue); }
+.nav-links { display: flex; align-items: center; gap: 8px; }
+.nav-link {
+  padding: 8px 16px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  text-decoration: none; transition: all .18s;
+}
+.nav-link:hover { color: var(--ink); background: var(--bg); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--blue); color: white;
+  font-size: 13px; font-weight: 700;
+  padding: 10px 22px; border-radius: 10px;
+  border: none; cursor: pointer; text-decoration: none;
+  transition: all .2s;
+  box-shadow: 0 2px 10px rgba(24,71,194,.25);
+  letter-spacing: .1px;
+}
+.nav-cta:hover { background: #1440B0; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(24,71,194,.35); }
+
+/* ══════════════════════════
+   HERO
+══════════════════════════ */
+.hero {
+  position: relative;
+  padding: 96px 48px 0;
+  text-align: center;
+  background: var(--white);
+  overflow: hidden;
+}
+
+/* Decorative grid */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: .4;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 100%);
+}
+
+/* Blue glow top */
+.hero::after {
+  content: '';
+  position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+  width: 900px; height: 500px;
+  background: radial-gradient(ellipse, rgba(24,71,194,.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
+
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue-soft);
+  border: 1px solid rgba(24,71,194,.2);
+  color: var(--blue);
+  font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+  animation: rise .7s ease both;
+}
+.hero-pill .pulse {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--blue);
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+@keyframes rise { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(44px, 6vw, 78px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -2.5px;
+  color: var(--ink);
+  margin-bottom: 22px;
+  animation: rise .7s .1s ease both;
+}
+.hero h1 .blue { color: var(--blue); }
+.hero h1 .italic { font-style: italic; color: var(--accent); }
+
+.hero-sub {
+  font-size: 18px; line-height: 1.7; color: var(--muted);
+  max-width: 580px; margin: 0 auto 40px;
+  font-weight: 400;
+  animation: rise .7s .2s ease both;
+}
+
+.hero-btns {
+  display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+  animation: rise .7s .3s ease both;
+  margin-bottom: 56px;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--blue); color: white;
+  font-weight: 700; font-size: 15px;
+  padding: 15px 30px; border-radius: 12px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 4px 20px rgba(24,71,194,.3), inset 0 1px 0 rgba(255,255,255,.15);
+}
+.btn-primary:hover { background: #1440B0; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(24,71,194,.4); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white; color: var(--ink2);
+  font-weight: 600; font-size: 15px;
+  padding: 15px 30px; border-radius: 12px;
+  text-decoration: none; border: 1.5px solid var(--border);
+  transition: all .2s; cursor: pointer;
+}
+.btn-ghost:hover { border-color: #BCC5E0; background: var(--bg); }
+
+/* Hero stats row */
+.hero-stats {
+  display: flex; justify-content: center; align-items: stretch;
+  max-width: 700px; margin: 0 auto 0;
+  border: 1px solid var(--border); border-radius: 18px;
+  background: white; overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  animation: rise .7s .4s ease both;
+}
+.hstat {
+  flex: 1; padding: 24px 20px; text-align: center;
+  border-right: 1px solid var(--border);
+  transition: background .2s;
+}
+.hstat:last-child { border-right: none; }
+.hstat:hover { background: var(--blue-soft); }
+.hstat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 30px; font-weight: 700; color: var(--blue);
+  line-height: 1; margin-bottom: 4px;
+}
+.hstat-label { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .3px; }
+
+/* Floating browser mockup */
+.hero-mockup {
+  position: relative; z-index: 1;
+  max-width: 900px; margin: 48px auto 0;
+  animation: rise .8s .5s ease both;
+}
+.browser-bar {
+  background: #F1F3F9; border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.browser-dots { display: flex; gap: 6px; }
+.browser-dots span {
+  width: 11px; height: 11px; border-radius: 50%;
+}
+.dot-r { background: #FF6058; }
+.dot-y { background: #FFBD2E; }
+.dot-g { background: #28CA42; }
+.browser-url {
+  flex: 1; background: white; border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 12px;
+  font-size: 12px; color: var(--muted);
+  text-align: center;
+}
+.browser-frame {
+  border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 14px 14px;
+  height: 380px; overflow: hidden;
+  background: white;
+  box-shadow: 0 24px 80px rgba(0,0,0,.12);
+}
+.browser-frame iframe {
+  width: 100%; height: 100%; border: none;
+}
+.browser-gradient {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(to top, white 30%, transparent);
+  border-radius: 0 0 14px 14px;
+  pointer-events: none;
+}
+
+/* ══════════════════════════
+   TEMPLATES
+══════════════════════════ */
+.templates-section {
+  padding: 96px 48px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.sec-head { text-align: center; margin-bottom: 60px; }
+.sec-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 10px;
+}
+.sec-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 700; letter-spacing: -1.5px; color: var(--ink);
+  line-height: 1.1; margin-bottom: 12px;
+}
+.sec-sub { font-size: 16px; color: var(--muted); max-width: 500px; margin: 0 auto; line-height: 1.65; }
+
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px; max-width: 1160px; margin: 0 auto;
+}
+
+.tcard {
+  background: white; border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden;
+  transition: all .28s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.tcard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(24,71,194,.25);
+  box-shadow: 0 20px 60px rgba(24,71,194,.1), 0 4px 12px rgba(0,0,0,.06);
+}
+
+.tthumb {
+  position: relative; height: 200px;
+  background: linear-gradient(135deg, #EEF3FF, #F7F8FC);
+  overflow: hidden;
+}
+.tthumb iframe {
+  width: 200%; height: 200%;
+  transform: scale(.5); transform-origin: top left;
+  border: none; pointer-events: none;
+}
+.tthumb-overlay {
+  position: absolute; inset: 0;
+  background: rgba(10,15,30,0);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .25s;
+}
+.tcard:hover .tthumb-overlay { background: rgba(10,15,30,.5); }
+.tthumb-cta {
+  opacity: 0; transform: translateY(8px) scale(.95);
+  display: inline-flex; align-items: center; gap: 6px;
+  background: white; color: var(--ink);
+  font-size: 13px; font-weight: 700;
+  padding: 10px 20px; border-radius: 10px;
+  text-decoration: none;
+  transition: opacity .22s, transform .22s;
+  box-shadow: 0 4px 16px rgba(0,0,0,.2);
+}
+.tcard:hover .tthumb-cta { opacity: 1; transform: translateY(0) scale(1); }
+
+.tbody { padding: 22px; }
+.tbadge {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  letter-spacing: .8px; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 6px; margin-bottom: 10px;
+}
+.b-eng  { background: #DBEAFE; color: #1D4ED8; }
+.b-trd  { background: #D1FAE5; color: #065F46; }
+.b-web  { background: #FEF3C7; color: #92400E; }
+.b-crs  { background: #EDE9FE; color: #5B21B6; }
+
+.tname {
+  font-family: 'Fraunces', serif;
+  font-size: 19px; font-weight: 700; color: var(--ink);
+  margin-bottom: 6px; letter-spacing: -.4px;
+}
+.tdesc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+.tlink {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700; color: var(--blue);
+  text-decoration: none; transition: gap .2s;
+}
+.tlink:hover { gap: 10px; }
+.tlink svg { transition: transform .2s; }
+.tlink:hover svg { transform: translateX(3px); }
+
+/* ══════════════════════════
+   PRICING
+══════════════════════════ */
+.pricing-section {
+  padding: 96px 48px;
+  background: white;
+  border-top: 1px solid var(--border);
+}
+.pricing-inner { max-width: 680px; margin: 0 auto; }
+
+.pcard {
+  background: var(--ink);
+  border-radius: 24px;
+  padding: 56px 52px;
+  text-align: center;
+  position: relative; overflow: hidden;
+  color: white;
+  box-shadow: 0 32px 80px rgba(10,15,30,.2);
+}
+
+/* background texture */
+.pcard::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 40%, rgba(24,71,194,.4) 0%, transparent 50%),
+    radial-gradient(circle at 85% 60%, rgba(255,107,43,.2) 0%, transparent 50%);
+  pointer-events: none;
+}
+.pcard::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pcard-inner { position: relative; z-index: 1; }
+
+.pbadge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #FCD34D;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px; margin-bottom: 32px;
+}
+
+.pprice {
+  font-family: 'Fraunces', serif;
+  font-size: 80px; font-weight: 800; letter-spacing: -4px;
+  line-height: 1; color: white;
+}
+.pprice sup { font-size: 36px; letter-spacing: -1px; vertical-align: super; }
+.pperiod { font-size: 14px; color: rgba(255,255,255,.5); margin: 8px 0 40px; }
+
+.pfeatures {
+  list-style: none; max-width: 400px; margin: 0 auto 44px;
+  text-align: left; display: flex; flex-direction: column; gap: 14px;
+}
+.pfeatures li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 15px; color: rgba(255,255,255,.85);
+}
+.pcheck {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(24,71,194,.6); border: 1px solid rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: white; font-weight: 700; flex-shrink: 0;
+}
+
+.pbtn {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: white; color: var(--ink);
+  font-weight: 700; font-size: 16px;
+  padding: 17px 40px; border-radius: 14px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+}
+.pbtn:hover { background: #F0F4FF; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,.3); }
+
+/* ══════════════════════════
+   CONTACT
+══════════════════════════ */
+.contact-section {
+  padding: 96px 48px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.contact-inner { max-width: 760px; margin: 0 auto; }
+
+.ccard {
+  background: white; border: 1px solid var(--border);
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,.06);
+}
+.ccard-top {
+  background: linear-gradient(135deg, #1847C2 0%, #2D5BE3 100%);
+  padding: 40px 48px;
+  display: flex; align-items: center; gap: 28px;
+  position: relative; overflow: hidden;
+}
+.ccard-top::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,.07);
+}
+.ccard-top::after {
+  content: '';
+  position: absolute; bottom: -60px; right: 80px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(255,255,255,.05);
+}
+.cavatar {
+  width: 76px; height: 76px; border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  border: 2px solid rgba(255,255,255,.4);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 28px; font-weight: 700;
+  color: white; flex-shrink: 0; position: relative; z-index: 1;
+}
+.cinfo { position: relative; z-index: 1; }
+.cname { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; color: white; margin-bottom: 4px; }
+.crole { font-size: 13px; color: rgba(255,255,255,.7); font-weight: 500; margin-bottom: 10px; }
+.cphone {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 14px; color: rgba(255,255,255,.85); font-weight: 600;
+  text-decoration: none; background: rgba(255,255,255,.1);
+  padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15);
+}
+
+.ccard-bot {
+  padding: 32px 48px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.ccard-bot p { font-size: 14px; color: var(--muted); flex: 1; min-width: 200px; line-height: 1.6; }
+
+.wa-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: #16A34A; color: white;
+  font-weight: 700; font-size: 14px;
+  padding: 13px 24px; border-radius: 11px;
+  text-decoration: none; transition: all .2s;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(22,163,74,.3);
+}
+.wa-btn:hover { background: #15803D; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(22,163,74,.4); }
+
+.call-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--bg); color: var(--ink2);
+  font-weight: 600; font-size: 14px;
+  padding: 13px 24px; border-radius: 11px;
+  text-decoration: none; border: 1.5px solid var(--border);
+  transition: all .2s; white-space: nowrap;
+}
+.call-btn:hover { border-color: #94A3B8; background: var(--border); }
+
+/* ══════════════════════════
+   FOOTER
+══════════════════════════ */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,.5);
+  padding: 32px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+  font-size: 13px;
+}
+footer strong { color: rgba(255,255,255,.85); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: rgba(255,255,255,.8); }
+
+/* ══════════════════════════
+   MODAL
+══════════════════════════ */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(10,15,30,.7);
+  backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: white; border-radius: 24px;
+  padding: 44px 40px; max-width: 480px; width: 100%;
+  text-align: center; position: relative;
+  box-shadow: 0 32px 100px rgba(0,0,0,.25);
+  animation: popIn .25s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn { from{opacity:0;transform:scale(.88)} to{opacity:1;transform:scale(1)} }
+.mclose {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg); border: none; cursor: pointer;
+  font-size: 15px; color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .18s;
+}
+.mclose:hover { background: var(--border); color: var(--ink); }
+.micon {
+  width: 64px; height: 64px; border-radius: 20px;
+  background: var(--blue-soft); margin: 0 auto 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.modal h3 {
+  font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700;
+  letter-spacing: -.5px; margin-bottom: 8px;
+}
+.modal p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 28px; }
+.mwa {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #16A34A; color: white;
+  font-weight: 700; font-size: 16px;
+  padding: 17px 32px; border-radius: 13px;
+  text-decoration: none; margin-bottom: 12px;
+  transition: all .2s;
+  box-shadow: 0 4px 16px rgba(22,163,74,.3);
+}
+.mwa:hover { background: #15803D; transform: translateY(-1px); }
+.mnote { font-size: 13px; color: var(--muted); }
+
+/* ══════════════════════════
+   RESPONSIVE
+══════════════════════════ */
+@media (max-width: 700px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 72px 20px 0; }
+  .hero h1 { letter-spacing: -1.5px; }
+  .hero-stats { flex-wrap: wrap; max-width: 100%; }
+  .hstat { min-width: 48%; border-right: none; border-bottom: 1px solid var(--border); }
+  .templates-section, .pricing-section, .contact-section { padding: 72px 20px; }
+  .pcard { padding: 36px 24px; }
+  .pprice { font-size: 60px; }
+  .ccard-top { padding: 28px 24px; flex-direction: column; align-items: flex-start; }
+  .ccard-bot { padding: 24px; flex-direction: column; }
+  footer { padding: 24px 20px; flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">C</div>
+    <span class="nav-logo-text">Classplus<span>.</span>Pages</span>
+  </a>
+  <div class="nav-links">
+    <a href="#templates" class="nav-link">Templates</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="openModal()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    Request Demo
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-pill">
+      <span class="pulse"></span>
+      Now Available for Your App
+    </div>
+    <h1>Your Course Deserves a<br><span class="italic">Stunning</span> <span class="blue">Landing Page</span></h1>
+    <p class="hero-sub">Professional, conversion-optimised landing pages built for Classplus educators — tailored to your brand and live within 24 hours.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Get Your Landing Page
+      </button>
+      <a href="#templates" class="btn-ghost">View Live Samples ↓</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-num">5+</div>
+        <div class="hstat-label">Templates Ready</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">24h</div>
+        <div class="hstat-label">Go-Live Time</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">2×</div>
+        <div class="hstat-label">More Conversions</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">₹15K</div>
+        <div class="hstat-label">Per Year Only</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Browser mockup showing first sample -->
+  <div class="hero-mockup">
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <span class="dot-r"></span>
+        <span class="dot-y"></span>
+        <span class="dot-g"></span>
+      </div>
+      <div class="browser-url">classplus.co / your-course-landing-page</div>
+    </div>
+    <div class="browser-frame">
+      <iframe src="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/spoken-english-webinar-template-2" loading="lazy" scrolling="no"></iframe>
+    </div>
+    <div class="browser-gradient"></div>
+  </div>
+</div>
+
+<!-- TEMPLATES -->
+<div class="templates-section" id="templates">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Live Samples</div>
+    <div class="sec-title">Explore All Templates</div>
+    <div class="sec-sub">Each page is fully live — hover to preview, click to explore</div>
+  </div>
+
+  <div class="tgrid">
+
+    <div class="tcard">
+      <div class="tthumb">
+        <iframe src="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/spoken-english-webinar-template-2" loading="lazy" scrolling="no"></iframe>
+        <div class="tthumb-overlay">
+          <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/spoken-english-webinar-template-2" target="_blank" class="tthumb-cta">
+            Open Full Page
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="tbody">
+        <div class="tbadge b-eng">Spoken English</div>
+        <div class="tname">English Webinar — Pro</div>
+        <div class="tdesc">Bold registration page designed to maximise sign-ups for your spoken English webinars.</div>
+        <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/spoken-english-webinar-template-2" target="_blank" class="tlink">
+          View sample
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="tthumb">
+        <iframe src="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/spoken-english-webinar-template" loading="lazy" scrolling="no"></iframe>
+        <div class="tthumb-overlay">
+          <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/spoken-english-webinar-template" target="_blank" class="tthumb-cta">
+            Open Full Page
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="tbody">
+        <div class="tbadge b-eng">Spoken English</div>
+        <div class="tname">English Webinar — Classic</div>
+        <div class="tdesc">Clean, focused layout ideal for English speaking course webinar promotions.</div>
+        <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/spoken-english-webinar-template" target="_blank" class="tlink">
+          View sample
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="tthumb">
+        <iframe src="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/trading-template-webinar-3" loading="lazy" scrolling="no"></iframe>
+        <div class="tthumb-overlay">
+          <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/trading-template-webinar-3" target="_blank" class="tthumb-cta">
+            Open Full Page
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="tbody">
+        <div class="tbadge b-trd">Trading</div>
+        <div class="tname">Trading Webinar — v3</div>
+        <div class="tdesc">High-authority design for stock market & finance webinar campaigns.</div>
+        <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/trading-template-webinar-3" target="_blank" class="tlink">
+          View sample
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="tthumb">
+        <iframe src="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/trading-course-template-2" loading="lazy" scrolling="no"></iframe>
+        <div class="tthumb-overlay">
+          <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/trading-course-template-2" target="_blank" class="tthumb-cta">
+            Open Full Page
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="tbody">
+        <div class="tbadge b-crs">Course Page</div>
+        <div class="tname">Trading Course — Full</div>
+        <div class="tdesc">Complete sales page for long-form trading & investment education programs.</div>
+        <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/trading-course-template-2" target="_blank" class="tlink">
+          View sample
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="tthumb">
+        <iframe src="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/trading-template-webinar-1" loading="lazy" scrolling="no"></iframe>
+        <div class="tthumb-overlay">
+          <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/trading-template-webinar-1" target="_blank" class="tthumb-cta">
+            Open Full Page
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="tbody">
+        <div class="tbadge b-web">Webinar</div>
+        <div class="tname">Trading Webinar — v1</div>
+        <div class="tdesc">Minimal, distraction-free registration page for free trading webinars.</div>
+        <a href="http://diy-website-preprod.classplusapp.com/w/wlp/defzhu/trading-template-webinar-1" target="_blank" class="tlink">
+          View sample
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-section" id="pricing">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Pricing</div>
+    <div class="sec-title">One Clear Price. No Surprises.</div>
+  </div>
+  <div class="pricing-inner">
+    <div class="pcard">
+      <div class="pcard-inner">
+        <div class="pbadge">⭐ Recommended for All Educators</div>
+        <div class="pprice"><sup>₹</sup>15,000</div>
+        <div class="pperiod">per year &nbsp;·&nbsp; one-time setup</div>
+        <ul class="pfeatures">
+          <li><span class="pcheck">✓</span> Custom landing page for your course or webinar</li>
+          <li><span class="pcheck">✓</span> Fully integrated with your Classplus app</li>
+          <li><span class="pcheck">✓</span> Mobile-optimised & blazing fast</li>
+          <li><span class="pcheck">✓</span> Professional design personalised to your brand</li>
+          <li><span class="pcheck">✓</span> Go live within 24 hours of confirmation</li>
+          <li><span class="pcheck">✓</span> Direct support from your KAM</li>
+        </ul>
+        <button class="pbtn" onclick="openModal()">
+          Get My Page Now
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Contact</div>
+    <div class="sec-title">Talk to Your KAM Directly</div>
+  </div>
+  <div class="contact-inner">
+    <div class="ccard">
+      <div class="ccard-top">
+        <div class="cavatar">AT</div>
+        <div class="cinfo">
+          <div class="cname">Anubhav Tripathi</div>
+          <div class="crole">Key Account Manager — Classplus</div>
+          <a href="tel:+917007372202" class="cphone">📞 +91 70073 72202</a>
+        </div>
+      </div>
+      <div class="ccard-bot">
+        <p>Ready to grow your enrollments? Message Anubhav directly and get your landing page live in 24 hours.</p>
+        <a href="https://wa.me/917007372202?text=Hi%20Anubhav!%20I%20saw%20the%20Classplus%20landing%20pages%20and%20I%27m%20interested.%20Can%20you%20share%20more%20details?" target="_blank" class="wa-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Now
+        </a>
+        <a href="tel:+917007372202" class="call-btn">📞 Call</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div><strong>Classplus Landing Pages</strong> &nbsp;·&nbsp; Managed by Anubhav Tripathi &nbsp;·&nbsp; +91 70073 72202</div>
+  <div class="footer-links">
+    <a href="#templates">Templates</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" onclick="closeOutside(event)">
+  <div class="modal">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <div class="micon">🚀</div>
+    <h3>Let's Get You Started!</h3>
+    <p>DM Anubhav on WhatsApp — share which template you like and get your page live within 24 hours. Starting at just ₹15,000/year.</p>
+    <a href="https://wa.me/917007372202?text=Hi%20Anubhav!%20I%20saw%20your%20Classplus%20Landing%20Pages%20showcase%20and%20I%27m%20interested%20in%20getting%20one%20for%20my%20app.%20Can%20you%20help%20me%20get%20started?" target="_blank" class="mwa">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+    <div class="mnote">or call +91 70073 72202</div>
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeOutside(e) {
+    if (e.target.id === 'modal') closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
